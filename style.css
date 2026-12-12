@@ -110,16 +110,6 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .card__price small{font-size:14px;margin-left:.1em}
 .card__ask{margin-top:auto;padding-top:6px;font-size:14px;font-weight:500;color:var(--sub)}
 
-/* 1,100円のtower */
-.petit h2 .en{font-size:1.4em;color:var(--red)}
-.petit__real{margin-top:14px;font-size:16px;font-weight:500;line-height:1.5}
-.petit__real b{display:inline-flex;align-items:baseline;gap:.1em;margin-top:4px;font-size:24px;color:var(--red);line-height:1}
-.petit__real .en{font-size:2.6em}
-.card__say{position:relative;margin-bottom:12px;padding:8px 10px;border-radius:12px;background:var(--white);border:1px solid var(--line);font-size:15px;font-weight:500;line-height:1.45}
-.card__say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-7px;border-top:8px solid var(--white);border-left:7px solid transparent;border-right:7px solid transparent}
-.card__real{font-size:15px;font-weight:700;color:var(--red);line-height:1.2;white-space:nowrap}
-.card__real b{font-family:"Jost",sans-serif;font-weight:500;font-size:26px}
-
 /* 500ポイント */
 .point h2{font-size:min(6.6vw,30px)}
 .point__big{display:flex;align-items:baseline;justify-content:center;gap:.04em;color:var(--red);line-height:1;white-space:nowrap}

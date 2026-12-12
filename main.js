@@ -4,7 +4,6 @@
 
   var ITEM_BASE = 'https://item.rakuten.co.jp/sommelier/';
   var GIFT_QUERY = '/?gift=social'; // ソーシャルギフト購入への導線
-  var POINT = 500;
   var CAMPAIGN_END = new Date('2027-01-06T09:59:00+09:00');
 
   // 掲載商品はいずれも isSocialGift:true を確認済み(2026/12/12)。T-fal は価格を書かない(price なし)
@@ -30,11 +29,16 @@
     { id: 'goods-373', who: '新しいお部屋の香りに', name: 'メルシーユー リードディフューザー', price: 2860 }
   ];
 
-  var PETIT = [
-    { id: 'ymj-00483', say: '引っ越し<br>おつかれさま！', name: '山崎実業 ポリ袋エコホルダー タワー', price: 1100 },
-    { id: 'ymj-00658', say: '新生活<br>がんばってね', name: '山崎実業 フィルムフック マグネットタンブラー タワー', price: 1100 },
-    { id: 'ymj-01316', say: '落ち着いたら<br>遊びに行くね', name: '山崎実業 シリコーン菜箸トング タワー S', price: 1100 },
-    { id: 'ymj-00311', say: 'ささやかな<br>お祝いです', name: '山崎実業 バルブ付き密閉ランチボックス タワー', price: 1100 }
+  // コレールのフライパン、ティファールのフライパンセット(T-falは価格を書かない)
+  var KITCHEN = [
+    { id: 'goods-01500', who: '毎日の炒めものに', name: 'コレール IHフライパン 26cm', price: 13200, from: true },
+    { id: 'goods-01646', who: '大きめが便利な方に', name: 'コレール フライパン 28cm', price: 14300, from: true },
+    { id: 'goods-01499', who: '煮ものや揚げものにも', name: 'コレール IHウォックパン 24cm', price: 13200, from: true },
+    { id: 'goods-01498', who: 'ひとり分のおかずに', name: 'コレール IHフライパン 20cm', price: 9900, from: true },
+    { id: 't-fal-197', who: '重ねて収納できる', name: 'ティファール インジニオ・ネオ フレンチロースト セット9' },
+    { id: 't-fal-344', who: 'やさしい色のキッチンに', name: 'ティファール インジニオ・ネオ フレーズグレー セット9' },
+    { id: 't-fal-164', who: 'IHのお家に', name: 'ティファール インジニオ・ネオ IHステンレス・アンリミテッド セット9' },
+    { id: 't-fal-191', who: 'IHのふたり暮らしに', name: 'ティファール インジニオ・ネオ IHブルーマーキーズ・アンリミテッド セット6' }
   ];
 
   // FVのスマホ内で流す会話
@@ -67,22 +71,20 @@
     return '<p class="card__price"><b>' + yen(item.price) + '</b>円' + (item.from ? '〜' : '') + '</p>';
   }
 
-  function card(item, petit) {
+  function card(item) {
     var a = el('a', 'card reveal');
     a.href = ITEM_BASE + item.id + GIFT_QUERY;
     a.innerHTML =
-      (petit ? '<p class="card__say">' + item.say + '</p>' : '') +
       '<div class="card__img"><img src="images/' + item.id + '.jpg" alt="' + item.name + '" width="640" height="640" loading="lazy"></div>' +
-      (petit ? '' : '<p class="card__who">' + item.who + '</p>') +
+      '<p class="card__who">' + item.who + '</p>' +
       '<p class="card__name">' + item.name + '</p>' +
-      priceHtml(item) +
-      (petit ? '<p class="card__real">実質<b>' + yen(item.price - POINT) + '</b>円</p>' : '');
+      priceHtml(item);
     return a;
   }
 
-  function render(id, items, petit) {
+  function render(id, items) {
     var grid = document.getElementById(id);
-    items.forEach(function (item) { grid.appendChild(card(item, petit)); });
+    items.forEach(function (item) { grid.appendChild(card(item)); });
   }
 
   function giftBubble(c) {
@@ -180,9 +182,9 @@
     update();
   }
 
-  render('gridKaden', KADEN, false);
-  render('gridZakka', ZAKKA, false);
-  render('gridPetit', PETIT, true);
+  render('gridKaden', KADEN);
+  render('gridZakka', ZAKKA);
+  render('gridKitchen', KITCHEN);
   startChat();
   startCountdown();
   startReveal();
