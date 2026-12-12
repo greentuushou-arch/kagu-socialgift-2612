@@ -1,5 +1,5 @@
 /* 家具のソムリエ ソーシャルギフト特集
-   600pxカラム＋PCの両脇(墨色。カラム内の赤と分ける)。カラムは生成り1色、色は赤・若草(楽天ソーシャルギフト)・墨の3色。
+   600pxカラム＋PCの両脇(バウハウス調の幾何学柄 images/side-pattern.svg、tools/make_pattern.py で生成)。カラムは生成り1色、色は赤・若草(楽天ソーシャルギフト)・墨の3色。
    文字は Noto Sans JP(400/500/700) ＋ 数字 Jost。見出し・商品名は中央揃え。 */
 :root{
   --cw:600px;
@@ -21,7 +21,7 @@ body{
   font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
   font-size:17px;line-height:1.8;font-weight:400;color:var(--ink);letter-spacing:.03em;
   font-feature-settings:"palt";
-  background:var(--side);
+  background:var(--side) url(images/side-pattern.svg) 0 0/360px auto repeat;
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -31,7 +31,7 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .nw{white-space:nowrap}
 
 /* カラム */
-.page{max-width:var(--cw);margin:0 auto;background:var(--cream);min-height:100vh;overflow:hidden}
+.page{max-width:var(--cw);margin:0 auto;background:var(--cream);min-height:100vh;overflow:hidden;box-shadow:0 0 48px #0005}
 .sec{padding:56px 20px;text-align:center}
 .sec+.sec{border-top:1px solid var(--line)}
 .pre{font-size:15px;font-weight:500;color:var(--red);letter-spacing:.12em}
@@ -161,9 +161,11 @@ h1,h2,h3{font-weight:700;line-height:1.45}
   .rail>*{max-width:260px;margin-left:auto;margin-right:auto}
   .rail--l{left:0}
   .rail--r{right:0}
+  .rail__panel{padding:26px 22px;border-radius:10px;background:var(--side)}
+  .rail__panel>*{max-width:none}
   .rail__shop{font-weight:700;font-size:16px;letter-spacing:.15em}
   .rail__t{margin-top:6px;font-size:22px;font-weight:700;line-height:1.4}
-  .rail__t em{display:block;font-style:normal;font-size:30px}
+  .rail__t em{display:block;font-style:normal;font-size:25px;white-space:nowrap}
   .rail__d{margin-top:6px;font-size:15px;font-weight:500}
   .rail__nav{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid #fff6}
   .rail__nav a{padding:10px 0;border-bottom:1px solid #fff6;font-size:16px;font-weight:500;transition:opacity .2s}
@@ -173,8 +175,8 @@ h1,h2,h3{font-weight:700;line-height:1.45}
   .rail__lt{font-size:16px;font-weight:700;line-height:1.5}
   .rail__pt{color:var(--red);font-size:26px;font-weight:700;line-height:1}
   .rail__pt b{font-size:64px}
-  .rail__cd{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--sub);line-height:1.5}
-  .rail__cd b{font-size:20px}
+  .rail__cd{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--sub);line-height:1.5;white-space:nowrap}
+  .rail__cd b{min-width:1.2em;font-size:18px}
   .rail__line{color:#06c755;font-size:22px}
   .rail__line .en{font-size:34px}
   .rail .btn{min-height:48px;margin-top:12px;font-size:16px}
