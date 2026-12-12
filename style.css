@@ -1,5 +1,5 @@
 /* 家具のソムリエ ソーシャルギフト特集
-   600pxカラム＋PCの両脇(赤)。カラムは生成り1色、色は赤・若草(楽天ソーシャルギフト)・墨の3色。
+   600pxカラム＋PCの両脇(墨色。カラム内の赤と分ける)。カラムは生成り1色、色は赤・若草(楽天ソーシャルギフト)・墨の3色。
    文字は Noto Sans JP(400/500/700) ＋ 数字 Jost。見出し・商品名は中央揃え。 */
 :root{
   --cw:600px;
@@ -12,6 +12,7 @@
   --green:#8cc63f;
   --green-d:#5f8f20;
   --white:#fff;
+  --side:#2f2a27;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +21,7 @@ body{
   font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
   font-size:17px;line-height:1.8;font-weight:400;color:var(--ink);letter-spacing:.03em;
   font-feature-settings:"palt";
-  background:var(--red);
+  background:var(--side);
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
