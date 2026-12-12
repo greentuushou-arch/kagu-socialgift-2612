@@ -1,18 +1,24 @@
 /* 家具のソムリエ ソーシャルギフト特集
-   600pxカラム＋PCの両脇(バウハウス調の幾何学柄 images/side-pattern.svg、tools/make_pattern.py で生成)。カラムは生成り1色、色は赤・若草(楽天ソーシャルギフト)・墨の3色。
+   680pxカラム＋PCの両脇(バウハウス調の幾何学柄 images/side-pattern.svg、tools/make_pattern.py で生成)。
+   カラムの色も柄に合わせる: 生成り地に、ネイビー・コーラル・水色(＋ティール)。
    文字は Noto Sans JP(400/500/700) ＋ 数字 Jost。見出し・商品名は中央揃え。 */
 :root{
-  --cw:600px;
-  --cream:#fffaf2;
-  --ink:#2b2522;
-  --sub:#6b5f58;
-  --line:#e7ddd2;
-  --red:#d7192f;
-  --red-d:#a80f22;
-  --green:#8cc63f;
-  --green-d:#5f8f20;
+  --cw:680px;
+  --cream:#f8f6ef;
+  --ink:#2b3140;
+  --sub:#5f6676;
+  --line:#e2dfd4;
+  --navy:#3c495e;
+  --coral:#ea6e6e;
+  --coral-l:#ffa49a;
+  --teal:#007d9e;
+  --sky:#86ced6;
+  --red:#c94f4f;
+  --red-d:#a83c3c;
+  --green:#86ced6;
+  --green-d:#007d9e;
   --white:#fff;
-  --side:#2f2a27;
+  --side:#3c495e;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,8 +47,10 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:400px;min-height:60px;margin:28px auto 0;padding:12px 20px;border-radius:999px;font-size:18px;font-weight:700;line-height:1.3;transition:transform .2s var(--ease),opacity .2s}
 .btn:hover{transform:translateY(-2px);opacity:.92}
 .btn--red{background:var(--red);color:var(--white)}
+.btn--coral{background:var(--coral);color:var(--ink)}
+.btn--navy{background:var(--navy);color:var(--white)}
 .btn--green{background:var(--green);color:var(--ink)}
-.btn--white{background:var(--white);color:var(--red)}
+.btn--white{background:var(--white);color:var(--teal)}
 .btn--line{background:#06c755;color:var(--white)}
 
 /* 上の帯 */
@@ -51,20 +59,20 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .topbar__link{padding:5px 14px;border:1px solid var(--ink);border-radius:999px;font-weight:500;font-size:14px;white-space:nowrap}
 
 /* キャンペーン帯 */
-.event{position:relative;padding:24px 20px 32px;background:var(--red);color:var(--white);text-align:center}
+.event{position:relative;padding:24px 20px 32px;background:var(--navy);color:var(--white);text-align:center}
 .event::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
-  background:repeating-linear-gradient(90deg,var(--green) 0 36px,var(--white) 36px 72px)}
+  background:repeating-linear-gradient(90deg,var(--coral) 0 36px,var(--sky) 36px 72px,var(--cream) 72px 108px)}
 .event__name{font-size:16px;font-weight:500;letter-spacing:.06em}
 .event__pt{display:flex;align-items:baseline;justify-content:center;gap:.06em;margin-top:2px;white-space:nowrap;line-height:1}
 .event__lead{font-size:min(5vw,26px);font-weight:700;margin-right:.3em}
-.event__pt b{font-size:min(16.5vw,96px);font-weight:500;color:var(--white);letter-spacing:-.01em}
+.event__pt b{font-size:min(16.5vw,96px);font-weight:500;color:var(--coral-l);letter-spacing:-.01em}
 .event__unit{font-size:min(7vw,36px);font-weight:700}
 .event__date{margin-top:10px;font-size:17px;font-weight:700}
 .event__cd{display:flex;align-items:baseline;justify-content:center;gap:.12em;width:fit-content;margin:8px auto 0;padding:3px 14px;border-radius:6px;background:var(--white);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap}
 .event__cd:empty{display:none}
 .cd-label{margin-right:.5em}
 [data-cd] b{min-width:1.3em;text-align:center;font-family:"Jost",sans-serif;font-weight:600;font-size:23px;line-height:1.2;color:var(--red);font-variant-numeric:tabular-nums}
-.event__btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:16px;padding:0 34px;border-radius:999px;background:var(--green);color:var(--ink);font-size:18px;font-weight:700}
+.event__btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;margin-top:16px;padding:0 34px;border-radius:999px;background:var(--coral);color:var(--ink);font-size:18px;font-weight:700}
 
 /* FV */
 .fv{padding:44px 20px 0;text-align:center}
@@ -132,7 +140,7 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .text-link{display:inline-block;margin-top:18px;font-size:16px;font-weight:500;color:var(--red-d);text-decoration:underline;text-underline-offset:3px}
 
 /* 締め */
-.close{background:var(--red);color:var(--white)}
+.close{background:var(--teal);color:var(--white)}
 .close h2{font-size:min(7.2vw,32px)}
 .close p{margin-top:10px;font-size:17px;font-weight:500}
 .close .btn{margin-top:22px}
@@ -147,7 +155,7 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .foot{padding:26px 20px 100px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.12em;background:var(--white);border-top:1px solid var(--line)}
 
 /* スマホ追従 */
-.float-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--green);color:var(--ink);font-size:18px;font-weight:700;transform:translateY(90px);transition:transform .35s var(--ease)}
+.float-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--coral);color:var(--ink);font-size:18px;font-weight:700;transform:translateY(90px);transition:transform .35s var(--ease)}
 .float-cta.show{transform:none}
 
 /* スクロール表示 */
@@ -156,12 +164,12 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 
 /* PCの両脇(カラムの外) */
 .rail{display:none}
-@media (min-width:1240px){
-  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);width:calc((100vw - var(--cw))/2);padding:0 40px;color:var(--white);text-align:center}
+@media (min-width:1280px){
+  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);width:calc((100vw - var(--cw))/2);padding:0 30px;color:var(--white);text-align:center}
   .rail>*{max-width:260px;margin-left:auto;margin-right:auto}
   .rail--l{left:0}
   .rail--r{right:0}
-  .rail__panel{padding:26px 22px;border-radius:10px;background:var(--side)}
+  .rail__panel{padding:26px 20px;border-radius:10px;background:var(--navy)}
   .rail__panel>*{max-width:none}
   .rail__shop{font-weight:700;font-size:16px;letter-spacing:.15em}
   .rail__t{margin-top:6px;font-size:22px;font-weight:700;line-height:1.4}
