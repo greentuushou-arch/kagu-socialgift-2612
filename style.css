@@ -164,33 +164,56 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
 
-/* PCの両脇(カラムの外) */
+/* PCの両脇(カラムの外)。ノートPCの100%表示(画面幅1100〜1280px前後)でも出るよう、
+   1080px以上で小さめに出し、1360px以上で大きくする */
 .rail{display:none}
-@media (min-width:1280px){
-  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);width:calc((100vw - var(--cw))/2);padding:0 30px;color:var(--white);text-align:center}
+@media (min-width:1080px){
+  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);width:calc((100vw - var(--cw))/2);padding:0 14px;color:var(--white);text-align:center}
   .rail>*{max-width:260px;margin-left:auto;margin-right:auto}
   .rail--l{left:0}
   .rail--r{right:0}
-  .rail__panel{padding:26px 20px;border-radius:10px;background:#2c3747;border:1px solid #ffffff2e}
+  .rail__panel{padding:20px 14px;border-radius:10px;background:#2c3747;border:1px solid #ffffff2e}
   .rail__panel>*{max-width:none}
-  .rail__shop{font-weight:700;font-size:16px;letter-spacing:.15em}
-  .rail__t{margin-top:6px;font-size:22px;font-weight:700;line-height:1.4}
-  .rail__t em{display:block;font-style:normal;font-size:25px;white-space:nowrap}
-  .rail__d{margin-top:6px;font-size:15px;font-weight:500}
-  .rail__nav{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid #fff6}
-  .rail__nav a{padding:10px 0;border-bottom:1px solid #fff6;font-size:16px;font-weight:500;transition:opacity .2s}
+  .rail__shop{font-weight:700;font-size:15px;letter-spacing:.1em}
+  .rail__t{margin-top:4px;font-size:17px;font-weight:700;line-height:1.4}
+  .rail__t em{display:block;font-style:normal;font-size:19px;white-space:nowrap}
+  .rail__d{margin-top:4px;font-size:14px;font-weight:500}
+  .rail__nav{display:flex;flex-direction:column;margin-top:12px;border-top:1px solid #fff6}
+  .rail__nav a{padding:8px 0;border-bottom:1px solid #fff6;font-size:15px;font-weight:500;transition:opacity .2s}
   .rail__nav a:hover{opacity:.7}
-  .rail__box{padding:20px 16px;border-radius:10px;background:var(--cream);color:var(--ink);box-shadow:0 4px 18px #3c495e26}
+  .rail__box{padding:16px 12px;border-radius:10px;background:var(--cream);color:var(--ink);box-shadow:0 4px 18px #3c495e26}
+  .rail__box+.rail__box{margin-top:12px}
+  .rail__lt{font-size:15px;font-weight:700;line-height:1.5}
+  .rail__pt{color:var(--red);font-size:18px;font-weight:700;line-height:1;white-space:nowrap}
+  .rail__pt b{font-size:42px}
+  .rail__cd{display:block;margin-top:8px;font-size:14px;font-weight:500;color:var(--sub);line-height:1.5;white-space:nowrap}
+  .rail__cd .cd-label{display:block;margin-right:0}
+  .rail__cd b{min-width:1.1em;font-size:15px}
+  .rail__line{display:block;color:#06c755;font-size:19px}
+  .rail__line .en{font-size:28px}
+  .rail .btn{min-height:46px;margin-top:10px;padding:10px 12px;font-size:15px}
+  .float-cta{display:none}
+}
+@media (min-width:1360px){
+  .rail{padding:0 30px}
+  .rail__panel{padding:26px 20px}
+  .rail__shop{font-size:16px;letter-spacing:.15em}
+  .rail__t{margin-top:6px;font-size:22px}
+  .rail__t em{font-size:25px}
+  .rail__d{margin-top:6px;font-size:15px}
+  .rail__nav{margin-top:18px}
+  .rail__nav a{padding:10px 0;font-size:16px}
+  .rail__box{padding:20px 16px}
   .rail__box+.rail__box{margin-top:14px}
-  .rail__lt{font-size:16px;font-weight:700;line-height:1.5}
-  .rail__pt{color:var(--red);font-size:26px;font-weight:700;line-height:1}
+  .rail__lt{font-size:16px}
+  .rail__pt{font-size:26px}
   .rail__pt b{font-size:64px}
-  .rail__cd{display:block;margin-top:10px;font-size:14px;font-weight:500;color:var(--sub);line-height:1.5;white-space:nowrap}
-  .rail__cd b{min-width:1.2em;font-size:18px}
-  .rail__line{color:#06c755;font-size:22px}
+  .rail__cd{margin-top:10px;white-space:nowrap}
+  .rail__cd .cd-label{display:inline;margin-right:.5em}
+  .rail__cd b{font-size:18px}
+  .rail__line{display:inline;font-size:22px}
   .rail__line .en{font-size:34px}
   .rail .btn{min-height:48px;margin-top:12px;font-size:16px}
-  .float-cta{display:none}
 }
 
 @media (min-width:640px){
