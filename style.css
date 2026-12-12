@@ -1,5 +1,5 @@
 /* 家具のソムリエ ソーシャルギフト特集
-   680pxカラム＋PCの両脇(ネイビーに雪の結晶とギフトの小紋 images/side-b.svg、tools/make_pattern_variants.py で生成。前の幾何学柄は side-pattern.svg に残してある)。
+   680pxカラム＋PCの両脇(水色のギンガムチェック。CSSだけで描く。前の柄 side-pattern.svg / side-b.svg は images/ に残してある)。
    カラムの色も柄に合わせる: 生成り地に、ネイビー・コーラル・水色(＋ティール)。
    文字は Noto Sans JP(400/500/700) ＋ 数字 Jost。見出し・商品名は中央揃え。 */
 :root{
@@ -27,7 +27,9 @@ body{
   font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
   font-size:17px;line-height:1.8;font-weight:400;color:var(--ink);letter-spacing:.03em;
   font-feature-settings:"palt";
-  background:var(--side) url(images/side-b.svg) 0 0/200px auto repeat;
+  background-color:#eef1ee;
+  background-image:linear-gradient(90deg,rgba(134,206,214,.5) 50%,transparent 50%),linear-gradient(rgba(134,206,214,.5) 50%,transparent 50%);
+  background-size:32px 32px;
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -64,9 +66,9 @@ h1,h2,h3{font-weight:700;line-height:1.45}
   background:repeating-linear-gradient(90deg,var(--coral) 0 36px,var(--sky) 36px 72px,var(--cream) 72px 108px)}
 .event__name{font-size:16px;font-weight:500;letter-spacing:.06em}
 .event__pt{display:flex;align-items:baseline;justify-content:center;gap:.06em;margin-top:2px;white-space:nowrap;line-height:1}
-.event__lead{font-size:min(5vw,26px);font-weight:700;margin-right:.3em}
+.event__lead{margin-top:6px;font-size:min(5.6vw,26px);font-weight:700;line-height:1.4}
 .event__pt b{font-size:min(16.5vw,96px);font-weight:500;color:var(--coral-l);letter-spacing:-.01em}
-.event__unit{font-size:min(7vw,36px);font-weight:700}
+.event__unit{font-size:min(6.4vw,36px);font-weight:700;margin-left:.1em}
 .event__date{margin-top:10px;font-size:17px;font-weight:700}
 .event__cd{display:flex;align-items:baseline;justify-content:center;gap:.12em;width:fit-content;margin:8px auto 0;padding:3px 14px;border-radius:6px;background:var(--white);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap}
 .event__cd:empty{display:none}
@@ -121,9 +123,9 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 
 /* 500ポイント */
 .point h2{font-size:min(6.6vw,30px)}
-.point__big{display:flex;align-items:baseline;justify-content:center;gap:.04em;color:var(--red);line-height:1;white-space:nowrap}
-.point__big b{font-size:min(32vw,150px)}
-.point__big span{font-size:min(10.6vw,52px);font-weight:700}
+.point__big{display:flex;align-items:center;justify-content:center;gap:.04em;color:var(--red);line-height:1;white-space:nowrap}
+.point__big b{font-size:min(28vw,150px)}
+.point__big span{margin-left:.15em;font-size:min(8vw,46px);font-weight:700;line-height:1.15;text-align:left}
 .point__lead{margin-top:10px;font-size:17px;font-weight:500}
 .cond{margin-top:24px;border-top:1px solid var(--line)}
 .cond li{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -178,7 +180,7 @@ h1,h2,h3{font-weight:700;line-height:1.45}
   .rail__nav{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid #fff6}
   .rail__nav a{padding:10px 0;border-bottom:1px solid #fff6;font-size:16px;font-weight:500;transition:opacity .2s}
   .rail__nav a:hover{opacity:.7}
-  .rail__box{padding:20px 16px;border-radius:10px;background:var(--cream);color:var(--ink)}
+  .rail__box{padding:20px 16px;border-radius:10px;background:var(--cream);color:var(--ink);box-shadow:0 4px 18px #3c495e26}
   .rail__box+.rail__box{margin-top:14px}
   .rail__lt{font-size:16px;font-weight:700;line-height:1.5}
   .rail__pt{color:var(--red);font-size:26px;font-weight:700;line-height:1}
